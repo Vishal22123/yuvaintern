@@ -1,0 +1,106 @@
+{
+  "total_alerts": 9,
+  "false_positives": 0,
+  "false_positive_rate_pct": 0.0,
+  "alerts": [
+    {
+      "rule_id": "RULE-001",
+      "name": "Linux SSH Brute-Force Login",
+      "severity": "High",
+      "tactic": "Initial Access",
+      "timestamp": "2026-12-04T10:05:00+05:30",
+      "src_ip": "203.0.113.45",
+      "user": "multiple",
+      "details": "17 failed SSH logins",
+      "is_benign_fp": false
+    },
+    {
+      "rule_id": "RULE-002",
+      "name": "Windows Password Spraying",
+      "severity": "High",
+      "tactic": "Initial Access",
+      "timestamp": "2026-12-04T10:12:00+05:30",
+      "src_ip": "203.0.113.45",
+      "user": "ananya.rao,karthik.sharma,meera.iyer,priya.reddy,vikram.nair",
+      "details": "Failed logins across 5 distinct accounts",
+      "is_benign_fp": false
+    },
+    {
+      "rule_id": "RULE-003",
+      "name": "Anomalous Geo-Location Login",
+      "severity": "Critical",
+      "tactic": "Initial Access",
+      "timestamp": "2026-12-04T10:20:15+05:30",
+      "src_ip": "198.51.100.77",
+      "user": "karthik.sharma",
+      "details": "Login from unexpected geo DE",
+      "is_benign_fp": false
+    },
+    {
+      "rule_id": "RULE-004",
+      "name": "Privilege Escalation Activity",
+      "severity": "Critical",
+      "tactic": "Privilege Escalation",
+      "timestamp": "2026-12-04T10:26:22+05:30",
+      "src_ip": "10.10.2.34",
+      "user": "karthik.sharma",
+      "details": "Sudo elevation to root shell",
+      "is_benign_fp": false
+    },
+    {
+      "rule_id": "RULE-004",
+      "name": "Privilege Escalation Activity",
+      "severity": "Critical",
+      "tactic": "Privilege Escalation",
+      "timestamp": "2026-12-04T10:28:40+05:30",
+      "src_ip": "10.10.2.34",
+      "user": "karthik.sharma",
+      "details": "net localgroup Administrators karthik.sharma /add",
+      "is_benign_fp": false
+    },
+    {
+      "rule_id": "RULE-005",
+      "name": "Suspicious Non-Interactive PowerShell",
+      "severity": "High",
+      "tactic": "Privilege Escalation",
+      "timestamp": "2026-12-04T10:31:10+05:30",
+      "src_ip": "10.10.2.34",
+      "user": "karthik.sharma",
+      "details": "powershell.exe -NoProfile -WindowStyle Hidden -EncodedCommand <conceptual_placeholder>",
+      "is_benign_fp": false
+    },
+    {
+      "rule_id": "RULE-006",
+      "name": "Internal Host Discovery Burst",
+      "severity": "Medium",
+      "tactic": "Privilege Escalation",
+      "timestamp": "2026-12-04T10:34:00+05:30",
+      "src_ip": "10.10.2.34",
+      "user": "karthik.sharma",
+      "details": "Probed 6 internal targets",
+      "is_benign_fp": false
+    },
+    {
+      "rule_id": "RULE-007",
+      "name": "Unusual Bulk Data Download",
+      "severity": "High",
+      "tactic": "Exfiltration",
+      "timestamp": "2026-12-04T10:42:05+05:30",
+      "src_ip": "10.10.2.34",
+      "user": "karthik.sharma",
+      "details": "Downloaded 26214400 bytes from /api/v1/accounts/export_all.csv",
+      "is_benign_fp": false
+    },
+    {
+      "rule_id": "RULE-008",
+      "name": "Potential Outbound Data Exfiltration",
+      "severity": "Critical",
+      "tactic": "Exfiltration",
+      "timestamp": "2026-12-04T10:46:30+05:30",
+      "src_ip": "10.10.2.34",
+      "user": "karthik.sharma",
+      "details": "Outbound transfer of 28311552 bytes to 198.51.100.77",
+      "is_benign_fp": false
+    }
+  ]
+}

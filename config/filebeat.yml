@@ -1,0 +1,33 @@
+filebeat.inputs:
+  - type: filestream
+    id: windows-security
+    paths:
+      - /var/log/soc/windows_security.jsonl
+    parsers:
+      - ndjson:
+          target: ""
+          add_error_key: true
+    fields:
+      log_source: windows_security
+
+  - type: filestream
+    id: linux-auth
+    paths:
+      - /var/log/soc/linux_auth.log
+    fields:
+      log_source: linux_auth
+
+  - type: filestream
+    id: webapp-access
+    paths:
+      - /var/log/soc/webapp_access.log
+    fields:
+      log_source: webapp_access
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  index: "soc-logs-%{+yyyy.MM.dd}"
+
+setup.template.name: "soc-logs"
+setup.template.pattern: "soc-logs-*"
+setup.ilm.enabled: false

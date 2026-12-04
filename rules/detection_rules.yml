@@ -1,0 +1,83 @@
+# Mini-SOC Detection Rules (8 rules across Initial Access, Privilege Escalation, Exfiltration)
+# Tune allowlists to keep false positives below 20% of total alerts.
+
+rules:
+  - id: RULE-001
+    name: Linux SSH Brute-Force Login
+    source: linux_auth
+    severity: High
+    tactic: Initial Access
+    threshold: 5
+    window_minutes: 5
+    allowlist_ips:
+      - 10.10.1.50
+
+  - id: RULE-002
+    name: Windows Password Spraying
+    source: windows_security
+    severity: High
+    tactic: Initial Access
+    threshold: 4
+    window_minutes: 5
+    allowlist_ips:
+      - 10.10.1.50
+
+  - id: RULE-003
+    name: Anomalous Geo-Location Login
+    source: windows_security
+    severity: Critical
+    tactic: Initial Access
+    threshold: 1
+    window_minutes: 1
+    allowlist_geos:
+      - IN-TG
+
+  - id: RULE-004
+    name: Privilege Escalation Activity
+    source: windows_security,linux_auth
+    severity: Critical
+    tactic: Privilege Escalation
+    threshold: 1
+    window_minutes: 1
+    allowlist_users:
+      - ops_admin
+
+  - id: RULE-005
+    name: Suspicious Non-Interactive PowerShell
+    source: windows_security
+    severity: High
+    tactic: Privilege Escalation
+    threshold: 1
+    window_minutes: 1
+    allowlist_users:
+      - svc_backup
+
+  - id: RULE-006
+    name: Internal Host Discovery Burst
+    source: linux_auth
+    severity: Medium
+    tactic: Privilege Escalation
+    threshold: 5
+    window_minutes: 2
+    allowlist_ips:
+      - 10.10.1.50
+
+  - id: RULE-007
+    name: Unusual Bulk Data Download
+    source: webapp_access
+    severity: High
+    tactic: Exfiltration
+    threshold_bytes: 10485760
+    window_minutes: 5
+    allowlist_users:
+      - svc_backup
+
+  - id: RULE-008
+    name: Potential Outbound Data Exfiltration
+    source: webapp_access
+    severity: Critical
+    tactic: Exfiltration
+    threshold_bytes: 10485760
+    window_minutes: 5
+    allowlist_users:
+      - svc_backup
